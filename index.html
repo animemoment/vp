@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Device Info + Physics + Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Контейнер для 3D кубов (на заднем плане) -->
+    <div id="physics-container"></div>
+
+    <header>
+        <h1>🖥️ Инфо об устройстве</h1>
+        <p>Данные получены через JavaScript</p>
+    </header>
+
+    <main class="container">
+        <!-- Карточка: Система -->
+        <section class="card">
+            <h3>🌐 Браузер и ОС</h3>
+            <p><strong>Браузер:</strong> <span id="browser">Загрузка...</span></p>
+            <p><strong>Платформа:</strong> <span id="platform">Загрузка...</span></p>
+            <p><strong>Язык:</strong> <span id="language">Загрузка...</span></p>
+        </section>
+
+        <!-- Карточка: Экран -->
+        <section class="card">
+            <h3>📐 Экран</h3>
+            <p><strong>Разрешение:</strong> <span id="resolution">Загрузка...</span></p>
+            <p><strong>Глубина цвета:</strong> <span id="colorDepth">Загрузка...</span> бит</p>
+            <p><strong>Ориентация:</strong> <span id="orientation">Загрузка...</span></p>
+        </section>
+
+        <!-- Карточка: Сеть и Память -->
+        <section class="card">
+            <h3>📡 Сеть и Железо</h3>
+            <p><strong>Статус:</strong> <span id="onlineStatus">Загрузка...</span></p>
+            <p><strong>Тип связи:</strong> <span id="connectionType">Загрузка...</span></p>
+            <p><strong>Память:</strong> <span id="deviceMemory">Загрузка...</span> ГБ</p>
+        </section>
+
+        <!-- Карточка: Батарея -->
+        <section class="card">
+            <h3>🔋 Батарея</h3>
+            <p><strong>Заряд:</strong> <span id="batteryLevel">Загрузка...</span></p>
+            <p><strong>Статус:</strong> <span id="batteryStatus">Загрузка...</span></p>
+        </section>
+
+        <!-- Генератор паролей -->
+        <section class="card password-section">
+            <h3>🔐 Генератор паролей</h3>
+            
+            <div class="password-display">
+                <input type="text" id="passwordOutput" readonly placeholder="Нажми 'Сгенерировать'">
+                <button id="copyBtn" title="Копировать">📋</button>
+            </div>
+
+            <div class="password-settings">
+                <label>
+                    <span>Длина: <span id="lengthValue">12</span></span>
+                    <input type="range" id="passwordLength" min="6" max="32" value="12">
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="useUppercase" checked> Заглавные (A-Z)
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="useNumbers" checked> Цифры (0-9)
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="useSymbols" checked> Спецсимволы (!@#)
+                </label>
+            </div>
+
+            <button id="generateBtn" class="generate-btn">🔄 Сгенерировать</button>
+            <p id="copyMessage" class="copy-message"></p>
+        </section>
+
+        <!-- НОВАЯ КАРТОЧКА: ИГРА -->
+        <section class="card game-section" id="gameCard">
+            <h3>🎮 Мини-игра</h3>
+            <div class="game-preview">
+                <div class="game-icon">🎯</div>
+                <p>Защитник базы</p>
+                <p class="game-desc">Стреляй по врагам, не дай им дойти!</p>
+            </div>
+            <button id="openGameBtn" class="game-btn">▶️ Играть</button>
+            <p id="highScore" class="high-score">🏆 Рекорд: 0</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Задание компьютерной школы © 2023</p>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО ИГРЫ -->
+    <div id="gameModal" class="game-modal">
+        <div class="game-modal-content">
+            <div class="game-header">
+                <h2>🎮 Защитник базы</h2>
+                <button id="closeGameBtn" class="close-btn">✕</button>
+            </div>
+            <div class="game-stats">
+                <span>❤️ Жизни: <b id="lives">3</b></span>
+                <span>🎯 Счёт: <b id="score">0</b></span>
+                <span>🌊 Волна: <b id="wave">1</b></span>
+            </div>
+            <canvas id="gameCanvas"></canvas>
+            <div class="game-controls">
+                <p>🖱️ Клик — стрелять | 🎯 Целься мышкой</p>
+            </div>
+            <div id="gameOverScreen" class="game-over-screen">
+                <h3>💀 Игра окончена!</h3>
+                <p>Твой счёт: <span id="finalScore">0</span></p>
+                <button id="restartGameBtn" class="restart-btn">🔄 Играть снова</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
